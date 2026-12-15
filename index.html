@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서연이화 협업포털 로그인</title>
+<style>
+  :root{ --navy:#0b3d91; --navy2:#0a3379; --bg:#eef1f6; --line:#d8dee9; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Malgun Gothic','맑은 고딕',Arial,sans-serif;background:var(--bg);
+       color:#1f2430;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:10px;
+        box-shadow:0 8px 30px rgba(11,61,145,.08);overflow:hidden;}
+  .head{background:var(--navy);padding:22px 26px;}
+  .head .brand{color:#fff;font-size:17px;font-weight:700;}
+  .head .sub{color:#b9c7e6;font-size:12px;margin-top:3px;}
+  .body{padding:24px 26px 30px;}
+  .docbar{display:flex;align-items:center;gap:11px;background:#f5f7fb;border:1px solid var(--line);
+          border-radius:8px;padding:11px 13px;margin-bottom:18px;}
+  .docbar .ic{width:34px;height:34px;border-radius:6px;background:#e4342b;color:#fff;font-size:12px;
+              font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .docbar .meta{font-size:12.5px;line-height:1.4;overflow:hidden;}
+  .docbar .fn{font-weight:700;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .docbar .by{color:#77808f;margin-top:1px;}
+  .body h1{font-size:14.5px;margin:0 0 16px;font-weight:700;color:#222;}
+  label{display:block;font-size:12.5px;color:#55607a;margin:14px 0 6px;}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;}
+  input:focus{outline:none;border-color:var(--navy);}
+  .btn{width:100%;margin-top:22px;background:var(--navy);color:#fff;border:0;border-radius:6px;
+       padding:13px;font-size:15px;font-weight:700;cursor:pointer;}
+  .btn:hover{background:var(--navy2);}
+  .foot{text-align:center;margin-top:16px;font-size:11.5px;color:#9aa1ad;}
+
+  /* ===== 디브리핑 (제출 후 노출) ===== */
+  #debrief{display:none;max-width:620px;width:100%;background:#fff;border:1px solid var(--line);
+           border-radius:10px;overflow:hidden;}
+  #debrief .top{background:#b32020;padding:22px 28px;color:#fff;}
+  #debrief .top h2{margin:0;font-size:19px;}
+  #debrief .top .ko{font-size:13px;color:#ffd9d9;margin-top:4px;}
+  #debrief .c{padding:24px 28px 30px;font-size:13.5px;line-height:1.75;color:#2a2f3a;}
+  #debrief .ok{background:#e9f7ee;border:1px solid #bfe6cc;border-radius:7px;padding:12px 14px;margin:16px 0;font-size:13px;}
+  #debrief ul{margin:8px 0 0;padding-left:18px;}
+  #debrief li{margin:5px 0;}
+  #debrief .ct{margin-top:20px;font-size:12.5px;color:#6b7280;border-top:1px solid var(--line);padding-top:14px;}
+</style>
+</head>
+<body>
+
+  <!-- ===== 가짜 로그인 폼 (문서공유 테마) ===== -->
+  <div class="card" id="loginCard">
+    <div class="head">
+      <div class="brand">서연이화 협업포털</div>
+      <div class="sub">Seoyon E-HWA &middot; Document Portal</div>
+    </div>
+    <div class="body">
+      <div class="docbar">
+        <div class="ic">PDF</div>
+        <div class="meta">
+          <div class="fn">2027년 조직개편·인사발령 예정안.pdf</div>
+          <div class="by">공유자: 인사팀 &middot; 열람 권한 필요</div>
+        </div>
+      </div>
+      <h1>공유된 문서를 보려면 사내 계정으로 로그인하세요.</h1>
+      <form id="loginForm" autocomplete="off">
+        <label for="uid">사번 / 회사 아이디</label>
+        <input id="uid" type="text" placeholder="아이디" />
+        <label for="pw">비밀번호</label>
+        <input id="pw" type="password" placeholder="비밀번호" />
+        <button class="btn" type="submit">로그인 후 문서 열기</button>
+      </form>
+      <div class="foot">사내 계정으로 로그인됩니다.</div>
+    </div>
+  </div>
+
+  <!-- ===== 디브리핑 ===== -->
+  <div id="debrief">
+    <div class="top">
+      <h2>⚠️ 모의 피싱 훈련입니다</h2>
+      <div class="ko">This was a phishing simulation &middot; 안심하세요, 실제 피해는 없습니다.</div>
+    </div>
+    <div class="c">
+      <p>방금 <strong>"문서 공유" 알림</strong>을 가장한 모의 피싱 메일의 링크를 눌러
+      <strong>가짜 로그인 페이지</strong>에 로그인(제출)을 시도하셨습니다.
+      실제 공격이었다면 이 시점에 <strong>회사 아이디·비밀번호가 탈취</strong>되어
+      메일·문서 유출로 이어질 수 있었습니다.</p>
+
+      <div class="ok">
+        ✅ <strong>입력하신 비밀번호는 저장되지 않았습니다.</strong>
+        훈련용으로 "링크 클릭·로그인 시도" 사실만 기록됩니다. 수집된 개인정보는 없습니다.
+      </div>
+
+      <p style="font-weight:700;margin:18px 0 4px;">이렇게 구분하세요</p>
+      <ul>
+        <li>"문서 공유/열람" 알림이라도 <strong>발신자 주소</strong>가 평소와 다른 낯선/개인 계정인지 확인</li>
+        <li>링크 주소가 <strong>회사 공식 도메인</strong>이 아닌 낯선 주소인지 확인(마우스를 올려 실제 주소 보기)</li>
+        <li>문서를 연다고 <strong>갑자기 로그인을 다시 요구</strong>하면 의심</li>
+        <li>메일 속 링크로 로그인하지 말고, <strong>공식 시스템에 직접 접속</strong></li>
+        <li>조금이라도 의심되면 누르지 말고 <strong>정보화추진팀에 신고</strong></li>
+      </ul>
+
+      <p style="margin-top:16px;">이미 실제 피싱에 아이디·비밀번호를 입력하셨다면,
+      즉시 사내 비밀번호를 변경하고 모든 기기에서 로그아웃한 뒤 정보화추진팀에 알려 주십시오.</p>
+
+      <div class="ct">문의 / 신고: 서연이화 정보화추진팀 &middot; 작은 의심이라도 신고해 주세요.</div>
+    </div>
+  </div>
+
+<script>
+  // 로그 수신 엔드포인트 (Seoyoneh-HR-PhishLog)
+  var LOG_URL = "https://script.google.com/macros/s/AKfycbyIuVzX36Z9QjMJkFLjxFHm0KI2PWgBJ9C2nFjhRJEUHxkYZil_zHRBeaesziZoBzIqzQ/exec";
+
+  // URL ?u= 파라미터(수신자 식별자) 추출
+  function getU(){
+    try { return new URLSearchParams(location.search).get("u") || ""; } catch(e){ return ""; }
+  }
+  var U = getU();
+
+  // 비콘 전송 — 이벤트명 + 식별자만. 폼 입력값은 절대 전송하지 않음.
+  function log(ev){
+    if(!LOG_URL || LOG_URL.indexOf("{{")===0) return;
+    try{
+      var img = new Image();
+      img.src = LOG_URL + "?event=" + encodeURIComponent(ev)
+              + "&u=" + encodeURIComponent(U)
+              + "&t=" + Date.now();
+    }catch(e){}
+  }
+
+  // 페이지 로드 = 링크 클릭(랜딩 도달)
+  log("Click");
+
+  // 제출 처리: 비밀번호/아이디 값은 읽지도, 보내지도 않음 → 즉시 디브리핑
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    // NOTE: #uid, #pw 값은 의도적으로 읽지 않습니다 (자격증명 미수집 원칙).
+    log("Submit");
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("debrief").style.display = "block";
+    window.scrollTo(0,0);
+  });
+</script>
+</body>
+</html>
