@@ -5,35 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서연이화 협업포털 로그인</title>
 <style>
-  :root{ --navy:#0b3d91; --navy2:#0a3379; --bg:#eef1f6; --line:#d8dee9; }
+  :root{
+    --blue:#00509B;      /* SEOYON E-HWA primary */
+    --navy:#042E60;      /* deep navy */
+    --orange:#ED7D31;    /* accent */
+    --bg:#eef1f6; --line:#d8dee9; --ink:#1f2430; --muted:#77808f;
+  }
   *{box-sizing:border-box;}
   body{margin:0;font-family:'Malgun Gothic','맑은 고딕',Arial,sans-serif;background:var(--bg);
-       color:#1f2430;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
-  .card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:10px;
-        box-shadow:0 8px 30px rgba(11,61,145,.08);overflow:hidden;}
-  .head{background:var(--navy);padding:22px 26px;}
-  .head .brand{color:#fff;font-size:17px;font-weight:700;}
-  .head .sub{color:#b9c7e6;font-size:12px;margin-top:3px;}
-  .body{padding:24px 26px 30px;}
+       color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .card{width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:12px;
+        box-shadow:0 10px 34px rgba(4,46,96,.12);overflow:hidden;}
+
+  /* 헤더: 실제 SEOYON E-HWA 로고 + 네이비 그라데이션 + 오렌지 포인트 라인 */
+  .head{background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%);
+        padding:20px 26px 18px;border-bottom:3px solid var(--orange);}
+  .head .logo{display:block;height:24px;width:auto;}
+  .head .sub{color:#c3d4ec;font-size:11.5px;margin-top:9px;letter-spacing:.2px;}
+
+  .body{padding:24px 26px 28px;}
   .docbar{display:flex;align-items:center;gap:11px;background:#f5f7fb;border:1px solid var(--line);
           border-radius:8px;padding:11px 13px;margin-bottom:18px;}
   .docbar .ic{width:34px;height:34px;border-radius:6px;background:#e4342b;color:#fff;font-size:12px;
               font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
   .docbar .meta{font-size:12.5px;line-height:1.4;overflow:hidden;}
   .docbar .fn{font-weight:700;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .docbar .by{color:#77808f;margin-top:1px;}
+  .docbar .by{color:var(--muted);margin-top:1px;}
   .body h1{font-size:14.5px;margin:0 0 16px;font-weight:700;color:#222;}
   label{display:block;font-size:12.5px;color:#55607a;margin:14px 0 6px;}
   input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;}
-  input:focus{outline:none;border-color:var(--navy);}
-  .btn{width:100%;margin-top:22px;background:var(--navy);color:#fff;border:0;border-radius:6px;
-       padding:13px;font-size:15px;font-weight:700;cursor:pointer;}
-  .btn:hover{background:var(--navy2);}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,80,155,.12);}
+  .btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;border:0;border-radius:6px;
+       padding:13px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s;}
+  .btn:hover{background:var(--navy);}
   .foot{text-align:center;margin-top:16px;font-size:11.5px;color:#9aa1ad;}
+  .copy{text-align:center;font-size:11px;color:#aeb4bf;margin-top:18px;border-top:1px solid var(--line);padding-top:12px;}
 
   /* ===== 디브리핑 (제출 후 노출) ===== */
   #debrief{display:none;max-width:620px;width:100%;background:#fff;border:1px solid var(--line);
-           border-radius:10px;overflow:hidden;}
+           border-radius:12px;overflow:hidden;box-shadow:0 10px 34px rgba(4,46,96,.12);}
   #debrief .top{background:#b32020;padding:22px 28px;color:#fff;}
   #debrief .top h2{margin:0;font-size:19px;}
   #debrief .top .ko{font-size:13px;color:#ffd9d9;margin-top:4px;}
@@ -49,8 +59,8 @@
   <!-- ===== 가짜 로그인 폼 (문서공유 테마) ===== -->
   <div class="card" id="loginCard">
     <div class="head">
-      <div class="brand">서연이화 협업포털</div>
-      <div class="sub">Seoyon E-HWA &middot; Document Portal</div>
+      <img class="logo" alt="SEOYON E-HWA" src="data:image/png;base64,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" />
+      <div class="sub">협업포털 &middot; Document Portal</div>
     </div>
     <div class="body">
       <div class="docbar">
@@ -69,6 +79,7 @@
         <button class="btn" type="submit">로그인 후 문서 열기</button>
       </form>
       <div class="foot">사내 계정으로 로그인됩니다.</div>
+      <div class="copy">© SEOYON E-HWA Co., Ltd. &middot; 협업포털</div>
     </div>
   </div>
 
